@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENVY — Premium PC Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+  --gold:#d6b46a;
+  --gold2:#f3d99b;
+  --bg:#090909;
+  --panel:#141414;
+  --muted:#999;
+  --line:#29251d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:#f7f4ed;
+  font-family:'DM Sans',sans-serif;transition:.3s;
+}
+header{
+  height:76px;padding:0 6%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:#090909ee;backdrop-filter:blur(15px);
+  z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:43px;height:43px;border-radius:14px;
+  background:linear-gradient(135deg,#f2d99c,#a47b32);
+  color:#17120a;display:grid;place-items:center;font-size:25px;
+}
+.brand h2{font-family:'Playfair Display';letter-spacing:3px;margin:0}
+.brand small{color:var(--gold);letter-spacing:3px;font-size:9px}
+nav{display:flex;gap:10px}
+nav button,.filter-btn{
+  border:1px solid #393126;background:transparent;color:#ddd;
+  padding:10px 17px;border-radius:25px;cursor:pointer;
+}
+nav button.active,.filter-btn.active{
+  background:var(--gold);color:#17120a;border-color:var(--gold);
+}
+.hero{
+  padding:75px 7% 55px;
+  background:radial-gradient(ellipse at 75% 20%,#4b371b55,transparent 55%),
+  linear-gradient(120deg,#111,#090909 65%);
+}
+.hero small{color:var(--gold);letter-spacing:4px}
+.hero h1{
+  font-family:'Playfair Display';font-size:clamp(42px,7vw,76px);
+  line-height:1.05;margin:20px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#aaa;max-width:570px;line-height:1.8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.gold-btn{
+  border:0;background:linear-gradient(110deg,#e5c77e,#b58b40);
+  color:#17120a;padding:13px 24px;border-radius:7px;
+  font-weight:700;cursor:pointer;
+}
+.dark-btn{
+  border:1px solid #5c4a2c;background:transparent;color:#e8d4a5;
+  padding:13px 24px;border-radius:7px;cursor:pointer;
+}
+main{padding:35px 6% 90px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;flex-wrap:wrap;margin:15px 0 25px;
+}
+.section-head h2{font-family:'Playfair Display';font-size:32px;margin:0}
+.section-head p{color:var(--muted);margin:8px 0 0}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:20px}
+input,select{
+  width:100%;background:#151515;border:1px solid #383126;
+  color:white;padding:14px;border-radius:8px;outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
+.filter-btn{font-size:12px;padding:9px 15px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));
+  gap:17px;
+}
+.card{
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid #29251f;border-radius:13px;overflow:hidden;
+  transition:.25s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);border-color:#a98443;box-shadow:0 12px 35px #0008}
+.cover{
+  height:135px;background:linear-gradient(135deg,#29231a,#111);
+  display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.cover img{width:100%;height:100%;object-fit:cover}
+.app-icon{
+  width:70px;height:70px;border-radius:17px;object-fit:contain;
+  background:#fff;padding:8px;
+}
+.cover .emoji{font-size:52px}
+.card-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 7px;font-size:17px}
+.description{color:#999;font-size:12px;line-height:1.6;min-height:39px}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.tag{
+  font-size:10px;color:#e7cf99;border:1px solid #59492d;
+  border-radius:20px;padding:5px 9px;
+}
+.explore{
+  display:block;text-align:center;text-decoration:none;
+  background:#d6b46a;color:#15110a;padding:11px;
+  border-radius:6px;font-weight:700;font-size:13px;margin-top:auto;
+}
+.explore:hover{background:#f1d79c}
+.empty{color:#aaa;text-align:center;padding:55px;grid-column:1/-1}
+#gamesSection,#appsSection{scroll-margin-top:100px}
+#gamesSection{display:none}
+.launcher-area{
+  margin-top:65px;padding:30px;border:1px solid #393020;
+  border-radius:15px;background:linear-gradient(120deg,#1a1711,#101010);
+}
+.launcher-area h2{font-family:'Playfair Display';color:var(--gold)}
+.launchers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.launcher{
+  padding:18px;border:1px solid #393126;border-radius:9px;
+  background:#111;
+}
+.launcher a{color:var(--gold);text-decoration:none;font-weight:bold}
+footer{
+  border-top:1px solid var(--line);padding:30px 6%;
+  color:#888;text-align:center;font-size:12px;
+}
+#care{
+  position:fixed;right:18px;bottom:20px;z-index:20;
+  background:var(--gold);color:#17120a;border:0;border-radius:50%;
+  width:55px;height:55px;font-size:23px;cursor:pointer;
+  box-shadow:0 5px 25px #0009;
+}
+#carePanel{
+  display:none;position:fixed;right:20px;bottom:88px;z-index:20;
+  background:#171717;border:1px solid #806536;border-radius:12px;
+  padding:20px;width:min(310px,calc(100vw - 40px));box-shadow:0 10px 40px #000;
+}
+#carePanel h3{color:var(--gold);margin-top:0}
+#carePanel p{color:#aaa;font-size:13px;line-height:1.6}
+#carePanel a{color:var(--gold)}
+@media(max-width:650px){
+ header{padding:0 4%;height:auto;min-height:70px;flex-wrap:wrap;gap:10px;padding-top:12px;padding-bottom:12px}
+ nav button{padding:8px 11px;font-size:12px}
+ .toolbar{grid-template-columns:1fr}
+ .hero{padding:55px 6%}
+ main{padding:25px 4%}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+ .cover{height:105px}
+ .card-body{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">🐿</div>
+    <div>
+      <h2>ZENVY</h2>
+      <small>THE PC COLLECTION</small>
+    </div>
+  </div>
+  <nav>
+    <button id="appsTab" class="active" onclick="showSection('apps')">Apps</button>
+    <button id="gamesTab" onclick="showSection('games')">Games</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <small>THE PREMIUM PC DISCOVERY HUB</small>
+  <h1>Discover your<br><span>next favourite.</span></h1>
+  <p>
+    Explore premium PC applications, creative tools, gaming platforms
+    and legendary Windows games — all in one place.
+  </p>
+  <div class="hero-actions">
+    <button class="gold-btn" onclick="showSection('apps')">Explore Apps</button>
+    <button class="dark-btn" onclick="showSection('games')">Explore Games</button>
+  </div>
+</section>
+
+<main>
+<section id="appsSection">
+  <div class="section-head">
+    <div>
+      <h2>PC Applications</h2>
+      <p>Software for your Windows desktop.</p>
+    </div>
+    <span class="tag">WINDOWS PC</span>
+  </div>
+  <div class="toolbar">
+    <input id="appSearch" placeholder="Search PC applications..." oninput="renderApps()">
+    <select id="appCategory" onchange="renderApps()">
+      <option value="All">All categories</option>
+      <option>Browser</option><option>Productivity</option>
+      <option>Design</option><option>Video</option>
+      <option>Development</option><option>Communication</option>
+      <option>Gaming</option><option>Utilities</option><option>Audio</option>
+    </select>
+    <select id="appPrice" onchange="renderApps()">
+      <option value="All">All prices</option>
+      <option>Free</option><option>Paid</option><option>Freemium</option>
+    </select>
+  </div>
+  <div class="grid" id="appGrid"></div>
+</section>
+
+<section id="gamesSection">
+  <div class="section-head">
+    <div>
+      <h2>PC Games</h2>
+      <p>Discover games available on Windows PC.</p>
+    </div>
+    <span class="tag">PC GAMING</span>
+  </div>
+  <div class="toolbar">
+    <input id="gameSearch" placeholder="Search PC games..." oninput="renderGames()">
+    <select id="gameCategory" onchange="renderGames()">
+      <option value="All">All genres</option>
+      <option>Adventure</option><option>Racing</option>
+      <option>Action</option><option>Simulation</option>
+      <option>Sandbox</option><option>Strategy</option>
+      <option>Sports</option><option>Multiplayer</option>
+    </select>
+    <select id="gamePrice" onchange="renderGames()">
+      <option value="All">All prices</option>
+      <option>Free</option><option>Paid</option>
+    </select>
+  </div>
+  <div class="grid" id="gameGrid"></div>
+
+  <div class="launcher-area">
+    <h2>Minecraft Launcher Collection</h2>
+    <p style="color:#999">Choose a launcher and visit its publisher website.</p>
+    <div class="launchers">
+      <div class="launcher"><h3>Official Launcher</h3><p>Official Minecraft launcher for PC.</p><a href="https://www.minecraft.net/download" target="_blank" rel="noopener">Visit Official Site ↗</a></div>
+      <div class="launcher"><h3>FastClient</h3><p>Third-party Minecraft client.</p><a href="https://www.fastclient.net/" target="_blank" rel="noopener">Visit Website ↗</a></div>
+      <div class="launcher"><h3>TLauncher</h3><p>Third-party Minecraft launcher.</p><a href="https://tlauncher.org/en/" target="_blank" rel="noopener">Visit Website ↗</a></div>
+    </div>
+    <p style="font-size:11px;color:#888">Use official publisher pages and review software requirements before installing.</p>
+  </div>
+</section>
+</main>
+
+<button id="care" onclick="toggleCare()" aria-label="Customer care">✉</button>
+<div id="carePanel">
+  <h3>ZENVY Support</h3>
+  <p>Need help using the website? Check that your browser is connected to the internet and try searching again.</p>
+  <p>For an app or game issue, contact its official publisher through its website.</p>
+  <a href="https://www.google.com/" target="_blank" rel="noopener">Visit help search ↗</a>
+</div>
+
+<footer>
+  <div style="font-family:'Playfair Display';color:#d6b46a;font-size:23px;letter-spacing:4px">ZENVY</div>
+  <p>Discover. Explore. Experience.</p>
+  <p>Independent discovery directory. ZENVY is not affiliated with the listed publishers.</p>
+</footer>
+
+<script>
+const apps = [
+["Google Chrome","Fast desktop browser","Browser","Free","google.com","https://www.google.com/chrome/","🌐"],
+["Mozilla Firefox","Privacy-focused web browser","Browser","Free","mozilla.org","https://www.mozilla.org/firefox/new/","🦊"],
+["Microsoft Edge","Microsoft desktop browser","Browser","Free","microsoft.com","https://www.microsoft.com/edge","🌊"],
+["Brave Browser","Privacy-focused browser","Browser","Free","brave.com","https://brave.com/download/","🦁"],
+["Opera GX","Gaming-focused desktop browser","Browser","Free","opera.com","https://www.opera.com/gx","🎮"],
+["Visual Studio Code","Code editor for developers","Development","Free","code.visualstudio.com","https://code.visualstudio.com/","💻"],
+["Visual Studio","Integrated development environment","Development","Freemium","visualstudio.microsoft.com","https://visualstudio.microsoft.com/","🧑‍💻"],
+["Notepad++","Lightweight code and text editor","Development","Free","notepad-plus-plus.org","https://notepad-plus-plus.org/downloads/","📝"],
+["GitHub Desktop","Manage GitHub projects","Development","Free","desktop.github.com","https://desktop.github.com/","🐙"],
+["Python","Programming language for PC","Development","Free","python.org","https://www.python.org/downloads/","🐍"],
+["7-Zip","File compression utility","Utilities","Free","7-zip.org","https://www.7-zip.org/","📦"],
+["WinRAR","File archive manager","Utilities","Paid","win-rar.com","https://www.win-rar.com/","🗜️"],
+["VLC Media Player","Play video and audio files","Audio","Free","videolan.org","https://www.videolan.org/vlc/","🎬"],
+["OBS Studio","Screen recording and streaming","Video","Free","obsproject.com","https://obsproject.com/download","🎥"],
+["DaVinci Resolve","Professional video editor","Video","Freemium","blackmagicdesign.com","https://www.blackmagicdesign.com/products/davinciresolve","🎞️"],
+["CapCut Desktop","Desktop video editing","Video","Freemium","capcut.com","https://www.capcut.com/","✂️"],
+["Blender","3D modelling and animation","Design","Free","blender.org","https://www.blender.org/download/","🧊"],
+["GIMP","Image editing software","Design","Free","gimp.org","https://www.gimp.org/downloads/","🎨"],
+["Krita","Digital painting software","Design","Free","krita.org","https://krita.org/en/download/","🖌️"],
+["Inkscape","Vector graphics editor","Design","Free","inkscape.org","https://inkscape.org/release/","✒️"],
+["Paint.NET","Windows image editor","Design","Freemium","getpaint.net","https://www.getpaint.net/","🖼️"],
+["Audacity","Audio recording and editing","Audio","Free","audacityteam.org","https://www.audacityteam.org/download/","🎙️"],
+["Spotify","Desktop music application","Audio","Freemium","spotify.com","https://www.spotify.com/download/windows/","🎵"],
+["Discord","Desktop communication app","Communication","Freemium","discord.com","https://discord.com/download","💬"],
+["Telegram Desktop","Desktop messaging application","Communication","Free","telegram.org","https://desktop.telegram.org/","✈️"],
+["WhatsApp Desktop","WhatsApp for Windows","Communication","Free","whatsapp.com","https://www.whatsapp.com/download","📱"],
+["Zoom","Desktop video meetings","Communication","Freemium","zoom.us","https://zoom.us/download","📹"],
+["Slack","Team communication","Communication","Freemium","slack.com","https://slack.com/downloads/windows","💼"],
+["Notion","Notes and productivity","Productivity","Freemium","notion.so","https://www.notion.so/desktop","📓"],
+["LibreOffice","Free office productivity suite","Productivity","Free","libreoffice.org","https://www.libreoffice.org/download/download-libreoffice/","📄"],
+["Microsoft 365","Office productivity applications","Productivity","Paid","microsoft.com","https://www.microsoft.com/microsoft-365","📊"],
+["Figma","Interface design software","Design","Freemium","figma.com","https://www.figma.com/downloads/","🧩"],
+["Epic Games Launcher","PC games launcher","Gaming","Free","store.epicgames.com","https://store.epicgames.com/en-US/download","🎮"],
+["Steam","PC gaming platform","Gaming","Free","steampowered.com","https://store.steampowered.com/about/","🎮"],
+["Google Drive for Desktop","Cloud file synchronisation","Productivity","Freemium","google.com","https://www.google.com/drive/download/","☁️"],
+["Thunderbird","Desktop email client","Communication","Free","thunderbird.net","https://www.thunderbird.net/","📧"],
+["HandBrake","Video conversion utility","Video","Free","handbrake.fr","https://handbrake.fr/downloads.php","🎞️"]
+];
+
+const games = [
+["Grand Theft Auto V Enhanced","Open-world action adventure","Action","Paid",3240220,"https://store.steampowered.com/app/3240220/"],
+["Red Dead Redemption 2","Western open-world adventure","Adventure","Paid",1174180,"https://store.steampowered.com/app/1174180/"],
+["Forza Horizon 5","Open-world racing","Racing","Paid",1551360,"https://store.steampowered.com/app/1551360/"],
+["Cyberpunk 2077","Futuristic open-world RPG","Adventure","Paid",1091500,"https://store.steampowered.com/app/1091500/"],
+["The Witcher 3","Fantasy role-playing adventure","Adventure","Paid",292030,"https://store.steampowered.com/app/292030/"],
+["Elden Ring","Fantasy action RPG","Action","Paid",1245620,"https://store.steampowered.com/app/1245620/"],
+["God of War","Action adventure","Action","Paid",1593500,"https://store.steampowered.com/app/1593500/"],
+["Marvel's Spider-Man Remastered","Superhero action adventure","Action","Paid",1817070,"https://store.steampowered.com/app/1817070/"],
+["Hogwarts Legacy","Fantasy adventure","Adventure","Paid",990080,"https://store.steampowered.com/app/990080/"],
+["BeamNG.drive","Vehicle simulation","Simulation","Paid",284160,"https://store.steampowered.com/app/284160/"],
+["Euro Truck Simulator 2","Truck driving simulation","Simulation","Paid",227300,"https://store.steampowered.com/app/227300/"],
+["American Truck Simulator","American truck simulation","Simulation","Paid",270880,"https://store.steampowered.com/app/270880/"],
+["Assetto Corsa","Realistic racing simulation","Racing","Paid",244210,"https://store.steampowered.com/app/244210/"],
+["Minecraft Java & Bedrock","Creative sandbox game","Sandbox","Paid",null,"https://www.minecraft.net/"],
+["Terraria","2D sandbox adventure","Sandbox","Paid",105600,"https://store.steampowered.com/app/105600/"],
+["Stardew Valley","Farming and life simulation","Simulation","Paid",413150,"https://store.steampowered.com/app/413150/"],
+["Portal 2","Puzzle adventure","Adventure","Paid",620,"https://store.steampowered.com/app/620/"],
+["Left 4 Dead 2","Cooperative action game","Action","Paid",550,"https://store.steampowered.com/app/550/"],
+["Counter-Strike 2","Competitive multiplayer shooter","Multiplayer","Free",730,"https://store.steampowered.com/app/730/"],
+["Dota 2","Multiplayer strategy game","Strategy","Free",570,"https://store.steampowered.com/app/570/"],
+["War Thunder","Vehicle combat game","Multiplayer","Free",236390,"https://store.steampowered.com/app/236390/"],
+["Rocket League","Car-based sports game","Sports","Free",252950,"https://store.epicgames.com/en-US/p/rocket-league"],
+["Fortnite","Online multiplayer game","Multiplayer","Free",null,"https://www.fortnite.com/download"],
+["Valorant","Tactical multiplayer game","Multiplayer","Free",null,"https://playvalorant.com/"],
+["Roblox","PC gaming platform","Multiplayer","Free",null,"https://www.roblox.com/download"],
+["The Sims 4","Life simulation game","Simulation","Free",1222670,"https://store.steampowered.com/app/1222670/"],
+["Cities: Skylines","City-building simulation","Strategy","Paid",255710,"https://store.steampowered.com/app/255710/"],
+["Age of Empires IV","Historical real-time strategy","Strategy","Paid",1466860,"https://store.steampowered.com/app/1466860/"],
+["Hollow Knight","Action adventure platformer","Adventure","Paid",367520,"https://store.steampowered.com/app/367520/"],
+["Cuphead","Action platformer","Action","Paid",268910,"https://store.steampowered.com/app/268910/"],
+["Phasmophobia","Cooperative investigation game","Multiplayer","Paid",739630,"https://store.steampowered.com/app/739630/"],
+["PUBG: Battlegrounds","Online battle royale","Multiplayer","Free",578080,"https://store.steampowered.com/app/578080/"],
+["Trackmania","Racing game","Racing","Freemium",2225070,"https://store.steampowered.com/app/2225070/"],
+["Fall Guys","Multiplayer party game","Multiplayer","Free",null,"https://www.fallguys.com/"],
+["The Forest","Survival adventure","Adventure","Paid",242760,"https://store.steampowered.com/app/242760/"],
+["Subnautica","Underwater survival adventure","Adventure","Paid",264710,"https://store.steampowered.com/app/264710/"]
+];
+
+function logoURL(domain){
+  return "https://www.google.com/s2/favicons?domain="+domain+"&sz=128";
+}
+function showSection(section){
+  const appsMode=section==="apps";
+  document.getElementById("appsSection").style.display=appsMode?"block":"none";
+  document.getElementById("gamesSection").style.display=appsMode?"none":"block";
+  document.getElementById("appsTab").classList.toggle("active",appsMode);
+  document.getElementById("gamesTab").classList.toggle("active",!appsMode);
+  document.querySelector(".hero").style.background=appsMode
+    ?"radial-gradient(ellipse at 75% 20%,#4b371b55,transparent 55%),linear-gradient(120deg,#111,#090909 65%)"
+    :"radial-gradient(ellipse at 75% 20%,#172c4055,transparent 55%),linear-gradient(120deg,#10141b,#090909 65%)";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function appCard(a){
+ return `<article class="card">
+ <div class="cover"><img class="app-icon" src="${logoURL(a[4])}" alt="${a[0]} logo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=emoji>${a[6]}</span>'"></div>
+ <div class="card-body"><h3>${a[0]}</h3><div class="description">${a[1]}</div>
+ <div class="meta"><span class="tag">${a[2]}</span><span class="tag">${a[3]}</span><span class="tag">Windows PC</span></div>
+ <a class="explore" href="${a[5]}" target="_blank" rel="noopener">Explore ↗</a></div></article>`;
+}
+function gameCard(g){
+ const cover=g[4]
+ ?`https://cdn.cloudflare.steamstatic.com/steam/apps/${g[4]}/header.jpg`
+ :`https://placehold.co/600x300/171717/d6b46a?text=${encodeURIComponent(g[0])}`;
+ return `<article class="card"><div class="cover"><img src="${cover}" alt="${g[0]} cover" onerror="this.src='https://placehold.co/600x300/171717/d6b46a?text=PC+GAME'"></div>
+ <div class="card-body"><h3>${g[0]}</h3><div class="description">${g[1]}</div>
+ <div class="meta"><span class="tag">${g[2]}</span><span class="tag">${g[3]}</span><span class="tag">PC</span></div>
+ <a class="explore" href="${g[5]}" target="_blank" rel="noopener">Explore ↗</a></div></article>`;
+}
+function renderApps(){
+ const q=document.getElementById("appSearch").value.toLowerCase();
+ const cat=document.getElementById("appCategory").value;
+ const price=document.getElementById("appPrice").value;
+ const filtered=apps.filter(a=>(a[0]+" "+a[1]+" "+a[2]).toLowerCase().includes(q)
+ &&(cat==="All"||a[2]===cat)&&(price==="All"||a[3]===price));
+ document.getElementById("appGrid").innerHTML=filtered.length?filtered.map(appCard).join(""):'<div class="empty">No applications found. Try another search.</div>';
+}
+function renderGames(){
+ const q=document.getElementById("gameSearch").value.toLowerCase();
+ const cat=document.getElementById("gameCategory").value;
+ const price=document.getElementById("gamePrice").value;
+ const filtered=games.filter(g=>(g[0]+" "+g[1]+" "+g[2]).toLowerCase().includes(q)
+ &&(cat==="All"||g[2]===cat)&&(price==="All"||g[3]===price));
+ document.getElementById("gameGrid").innerHTML=filtered.length?filtered.map(gameCard).join(""):'<div class="empty">No games found. Try another search.</div>';
+}
+function toggleCare(){
+ const panel=document.getElementById("carePanel");
+ panel.style.display=panel.style.display==="block"?"none":"block";
+}
+renderApps();
+renderGames();
+</script>
+</body>
+</html>
